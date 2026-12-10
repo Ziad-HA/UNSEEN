@@ -12,6 +12,13 @@ import RecentlyViewed from "../components/RecentlyViewed";
 
 function shouldUseStaticHero(reduceMotion) {
   if (reduceMotion || typeof navigator === "undefined") return true;
+
+  // On phones, use the existing poster instead of downloading/decoding a large
+  // background video. This keeps the hero visually identical but much lighter.
+  if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
+    return true;
+  }
+
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   return Boolean(connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType));
 }
@@ -40,13 +47,13 @@ export default function Home() {
         ) : (
           <video
             className="hero-video"
-            src={`${import.meta.env.BASE_URL}videos/hero.mp4`}
+            src={`${import.meta.env.BASE_URL}videos/hero.mp4#t=2`}
             poster={`${import.meta.env.BASE_URL}images/TRAP.jpg`}
             autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             aria-hidden="true"
           />
         )}
