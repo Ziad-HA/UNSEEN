@@ -46,6 +46,8 @@ export default function Footer() {
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.9, ease: EASE }}
     >
+      <div className="footer-brand"><Link to="/" aria-label="UNSEEN home"><img src="/assets/logos/unseen-logo.svg" alt="UNSEEN" /></Link><span>MORE THAN JUST CLOTHES.</span></div>
+
       <div className={`footer-top ${hideNewsletter ? 'footer-top-single' : ''}`}>
 
         {!hideNewsletter && (
