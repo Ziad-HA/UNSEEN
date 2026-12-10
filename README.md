@@ -1,6 +1,6 @@
-# Unseen — Streetwear Storefront
+# UNSEEN
 
-A modern React storefront for a fictional streetwear house. Built with Vite, React Router, and a browser-persisted cart.
+The official UNSEEN online store. Built with Vite, React Router, and a browser-persisted cart.
 
 ## Run locally
 
