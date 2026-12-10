@@ -18,8 +18,8 @@ export default function ProductCard({ product, priority = false }) {
       <article className="product-card-shell">
         <TiltLink to={`/product/${product.id}`} className={secondaryImage ? 'product-card has-secondary-image' : 'product-card'} max={13} hoverScale={1.035}>
           <div className="product-media">
-            <img className="product-image-primary" src={product.images?.[0]} alt={product.name} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" />
-            {secondaryImage && <img className="product-image-secondary" src={secondaryImage} alt="" loading="lazy" decoding="async" />}
+            <img className="product-image-primary" src={product.images?.[0]} alt={product.name} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'low'} decoding="async" width="600" height="800" />
+            {secondaryImage && <img className="product-image-secondary" src={secondaryImage} alt="" loading="lazy" decoding="async" fetchPriority="low" width="600" height="800" />}
             <Glare />
             <span className="chip">{product.soldOut ? 'Sold out' : product.tag}</span>
             <span className="product-card-action" aria-hidden="true">View piece <span>↗</span></span>
