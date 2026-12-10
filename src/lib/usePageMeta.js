@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
-const SITE = 'Unseen'
-const DEFAULT_DESC = 'Unseen — streetwear cut for the night. Limited drops, oversized silhouettes, city-grade construction.'
+const SITE = 'UNSEEN'
+const DEFAULT_DESC = 'UNSEEN — considered design, limited releases, made to stand apart.'
 
 function setCanonical(pathname) {
   let link = document.head.querySelector('link[rel="canonical"]')
@@ -28,7 +28,7 @@ function setMeta(attr, key, content) {
 // history and in-browser shares accurate per route.
 export default function usePageMeta(title, description = DEFAULT_DESC, image) {
   useEffect(() => {
-    const full = title ? `${title} — ${SITE}` : `${SITE} - Streetwear`
+    const full = title ? `${title} — ${SITE}` : SITE
     document.title = full
     setCanonical(window.location.pathname)
     setMeta('property', 'og:url', window.location.href)
