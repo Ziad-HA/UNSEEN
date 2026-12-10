@@ -187,13 +187,14 @@ h3 {
 }
 
 .logo {
-  font-family: var(--display);
-  font-size: 2rem;
-  letter-spacing: 0.18em;
+  display: flex;
+  align-items: center;
+  width: 178px;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
 }
+.logo img { display: block; width: 100%; height: auto; }
 
 .nav-links {
   display: flex;
@@ -5905,3 +5906,10 @@ body {
   }
 }
 
+
+
+/* UNSEEN brand logo system */
+.footer-brand{display:flex;align-items:center;gap:28px;padding:0 0 30px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.footer-brand img{display:block;width:158px;height:auto}
+.footer-brand span{padding-left:28px;border-left:1px solid var(--line);color:var(--muted);font-size:.65rem;letter-spacing:.28em}
+@media(max-width:640px){.logo{width:138px}.footer-brand{gap:15px}.footer-brand img{width:125px}.footer-brand span{padding-left:15px;font-size:.52rem;letter-spacing:.16em}}
