@@ -1,4 +1,8 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import useProducts from "../lib/useProducts";
 import { motion, useReducedMotion } from "motion/react";
 import ProductCard from "../components/ProductCard";
@@ -9,6 +13,8 @@ import usePageMeta from "../lib/usePageMeta";
 import DropCountdown from "../components/DropCountdown";
 import Reveal from "../components/Reveal";
 import RecentlyViewed from "../components/RecentlyViewed";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 function shouldUseStaticHero(reduceMotion) {
   if (reduceMotion || typeof navigator === "undefined") return true;
@@ -31,11 +37,33 @@ export default function Home() {
     ? {}
     : { initial: { opacity: 0, y: 34 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.16 }, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } };
   const featured = products.slice(0, 4);
+  const heroRef = useRef(null);
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const q = gsap.utils.selector(heroRef);
+      const intro = gsap.timeline({ paused: true, defaults: { ease: "power3.out", duration: 0.8 } })
+        .fromTo(q(".home-hero-copy > *"), { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, stagger: 0.12 });
+      const play = () => intro.play();
+      // wait for the intro video to finish before revealing the hero text
+      if (document.documentElement.classList.contains("nobi-intro-active")) {
+        window.addEventListener("nobi-intro-end", play, { once: true });
+      } else play();
+
+      gsap.to(q(":scope > img, :scope > video"), {
+        yPercent: 10,
+        ease: "none",
+        scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: true },
+      });
+      return () => window.removeEventListener("nobi-intro-end", play);
+    });
+  }, { scope: heroRef });
   usePageMeta('', undefined, `${import.meta.env.BASE_URL}images/TRAP.jpg`);
 
   return (
     <>
-      <section className="hero home-hero video-hero">
+      <section ref={heroRef} className="hero home-hero video-hero">
         {useStaticHero ? (
           <img
             src={`${import.meta.env.BASE_URL}images/TRAP.jpg`}

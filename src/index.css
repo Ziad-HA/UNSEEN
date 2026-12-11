@@ -5913,3 +5913,27 @@ body {
 .footer-brand img{display:block;width:158px;height:auto}
 .footer-brand span{padding-left:28px;border-left:1px solid var(--line);color:var(--muted);font-size:.65rem;letter-spacing:.28em}
 @media(max-width:640px){.logo{width:138px}.footer-brand{gap:15px}.footer-brand img{width:125px}.footer-brand span{padding-left:15px;font-size:.52rem;letter-spacing:.16em}}
+
+
+/* UNSEEN — hero fit for phone and desktop (entrance is handled by GSAP in Home.jsx) */
+.home-hero-copy > *,
+body.nobi-site-reveal .home-hero-copy > .eyebrow,
+body.nobi-site-reveal .home-hero-copy > .lede,
+body.nobi-site-reveal .home-hero-copy > .hero-actions { animation: none; transition: none; }
+body.nobi-site-reveal .home-hero-copy > h1 { animation: nobi-headline-glow 3.6s ease-in-out 1.2s infinite alternate; }
+
+.home-hero.video-hero .hero-stamp::after { display: none; }
+
+@media (min-width: 769px) {
+  .home-hero.video-hero { height: calc(100svh - 74px); min-height: 520px; max-height: none; padding-top: 0; padding-bottom: 6svh; }
+  .home-hero.video-hero .home-hero-copy { padding: 0; }
+  /* size follows both width and height so the word and buttons always fit */
+  .home-hero.video-hero .home-hero-copy > h1 { margin: .8rem 0 1.4rem; }
+  .home-hero.video-hero .home-hero-copy > h1 strong { font-size: min(17vw, 28svh, 15rem); transform: none; }
+  .home-hero.video-hero .hero-actions { margin-top: 0; }
+  .home-hero.video-hero .home-hero-copy > .lede { margin-bottom: 1.4rem; }
+}
+
+@media (max-width: 767px) {
+  .home-hero.video-hero > img { object-position: 58% center; }
+}
