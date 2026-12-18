@@ -5949,3 +5949,53 @@ body.nobi-site-reveal .home-hero-copy > h1 { animation: nobi-headline-glow 3.6s 
 @media (max-width: 767px) {
   .home-hero.video-hero > img { filter: contrast(1.05) brightness(1.2) !important; }
 }
+
+
+/* Lightweight route loading state for lazy-loaded pages */
+.route-loading {
+  min-height: 48vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #000;
+  color: #f7f7f4;
+}
+.route-loading-mark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 7vw, 4rem);
+  letter-spacing: .12em;
+}
+.route-loading-line {
+  width: 64px;
+  height: 1px;
+  overflow: hidden;
+  background: #292929;
+  position: relative;
+}
+.route-loading-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #d6ff3a;
+  transform: translateX(-100%);
+  animation: route-loading-progress 1s ease-in-out infinite;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@keyframes route-loading-progress {
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-loading-line::after { animation: none; transform: none; }
+}
