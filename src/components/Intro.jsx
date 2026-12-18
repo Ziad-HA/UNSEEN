@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom'
 import './IntroCinematic.css'
 
 const STORAGE_KEY = 'nobi-intro-v4'
-const HOLD_MS = 2400 // total time before the hand-off to the hero starts
-const EXIT_MS = 700
+const HOLD_MS = 900
+const EXIT_MS = 450
 
 function canShowIntro(pathname) {
   if (pathname !== '/') return false
@@ -24,6 +24,7 @@ export default function Intro() {
 
   const finish = useCallback(() => {
     timers.current.forEach(window.clearTimeout)
+    timers.current = []
     try {
       sessionStorage.setItem(STORAGE_KEY, '1')
     } catch {
@@ -41,7 +42,6 @@ export default function Intro() {
     })
   }, [finish])
 
-  // Align the intro to the hero's real left edge so the type hands off in the same place.
   useLayoutEffect(() => {
     if (phase !== 'play') return undefined
     let tries = 0
@@ -67,11 +67,10 @@ export default function Intro() {
     return () => window.clearTimeout(t)
   }, [phase, startExit])
 
-  // The hero plays its own arrival animation while the intro fades out.
   useEffect(() => {
     if (phase !== 'exit') return undefined
     document.body.classList.add('nobi-site-reveal')
-    const clear = window.setTimeout(() => document.body.classList.remove('nobi-site-reveal'), EXIT_MS + 1400)
+    const clear = window.setTimeout(() => document.body.classList.remove('nobi-site-reveal'), EXIT_MS + 900)
     return () => window.clearTimeout(clear)
   }, [phase])
 
@@ -93,9 +92,7 @@ export default function Intro() {
       onClick={startExit}
     >
       <i className="nobi-intro-grain" aria-hidden="true" />
-
       <p className="nobi-intro-stamp" aria-hidden="true">UNSEEN / 09</p>
-
       <h1 className="nobi-intro-statement" aria-label="The world is yours">
         <span className="nobi-intro-eyebrow" aria-hidden="true">
           <i />
@@ -109,7 +106,6 @@ export default function Intro() {
         </span>
         <b className="nobi-intro-count" aria-hidden="true" />
       </h1>
-
     </section>
   )
 }
