@@ -1,23 +1,34 @@
-import { useEffect } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { CartProvider, useCart } from './context/CartContext'
 import { WishlistProvider } from './context/WishlistContext'
 import Layout from './components/Layout'
 import Intro from './components/Intro'
-import Home from './pages/Home'
-import Shop from './pages/Shop'
-import Product from './pages/Product'
-import Lookbook from './pages/Lookbook'
-import SeasonPage from './pages/SeasonPage'
-import About from './pages/About'
-import Cart from './pages/Cart'
-import Checkout from './pages/Checkout'
-import Login from './pages/Login'
-import Wishlist from './pages/Wishlist'
-import NotFound from './pages/NotFound'
-import AdminDashboard from './pages/AdminDashboard'
-import Account from './pages/Account'
+
+const Home = lazy(() => import('./pages/Home'))
+const Shop = lazy(() => import('./pages/Shop'))
+const Product = lazy(() => import('./pages/Product'))
+const Lookbook = lazy(() => import('./pages/Lookbook'))
+const SeasonPage = lazy(() => import('./pages/SeasonPage'))
+const About = lazy(() => import('./pages/About'))
+const Cart = lazy(() => import('./pages/Cart'))
+const Checkout = lazy(() => import('./pages/Checkout'))
+const Login = lazy(() => import('./pages/Login'))
+const Wishlist = lazy(() => import('./pages/Wishlist'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
+const Account = lazy(() => import('./pages/Account'))
+
+function RouteFallback() {
+  return (
+    <div className="route-loading" role="status" aria-live="polite">
+      <span className="route-loading-mark">UNSEEN</span>
+      <span className="route-loading-line" />
+      <span className="sr-only">Loading page…</span>
+    </div>
+  )
+}
 
 function CartToast() {
   const { cartToast, setCartToast } = useCart()
@@ -49,29 +60,38 @@ function AnimatedRoutes() {
   const variants = reduceMotion
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
     : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -8 } }
+
   return (
     <>
       <ScrollToTop />
       <AnimatePresence mode="wait">
-        <motion.div key={location.pathname} variants={variants} initial="initial" animate="animate" exit="exit"
-          transition={{ duration: reduceMotion ? 0.01 : 0.42, ease: [0.16, 1, 0.3, 1] }}>
-          <Routes location={location}>
-            <Route path="/admin" element={<AdminDashboard />} />
-            <Route element={<Layout />}>
-              <Route path="/" element={<Home />} />
-              <Route path="/shop" element={<Shop />} />
-              <Route path="/product/:id" element={<Product />} />
-              <Route path="/lookbook" element={<Lookbook />} />
-              <Route path="/lookbook/:slug" element={<SeasonPage />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/checkout" element={<Checkout />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/account" element={<Account />} />
-              <Route path="/wishlist" element={<Wishlist />} />
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
+        <motion.div
+          key={location.pathname}
+          variants={variants}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          transition={{ duration: reduceMotion ? 0.01 : 0.28, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <Suspense fallback={<RouteFallback />}>
+            <Routes location={location}>
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route element={<Layout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/shop" element={<Shop />} />
+                <Route path="/product/:id" element={<Product />} />
+                <Route path="/lookbook" element={<Lookbook />} />
+                <Route path="/lookbook/:slug" element={<SeasonPage />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/checkout" element={<Checkout />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/account" element={<Account />} />
+                <Route path="/wishlist" element={<Wishlist />} />
+                <Route path="*" element={<NotFound />} />
+              </Route>
+            </Routes>
+          </Suspense>
         </motion.div>
       </AnimatePresence>
     </>
@@ -83,7 +103,10 @@ export default function App() {
     <CartProvider>
       <CartToast />
       <WishlistProvider>
-        <BrowserRouter><Intro /><AnimatedRoutes /></BrowserRouter>
+        <BrowserRouter>
+          <Intro />
+          <AnimatedRoutes />
+        </BrowserRouter>
       </WishlistProvider>
     </CartProvider>
   )
