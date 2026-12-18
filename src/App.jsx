@@ -76,7 +76,6 @@ function AnimatedRoutes() {
           <Suspense fallback={<RouteFallback />}>
             <Routes location={location}>
               <Route path="/admin" element={<AdminDashboard />} />
-              <Route path="/account" element={<Account />} />
               <Route element={<Layout />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/shop" element={<Shop />} />
@@ -87,6 +86,7 @@ function AnimatedRoutes() {
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/checkout" element={<Checkout />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/account" element={<Account />} />
                 <Route path="/wishlist" element={<Wishlist />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
