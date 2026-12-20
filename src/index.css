@@ -5999,3 +5999,110 @@ body.nobi-site-reveal .home-hero-copy > h1 { animation: nobi-headline-glow 3.6s 
 @media (prefers-reduced-motion: reduce) {
   .route-loading-line::after { animation: none; transform: none; }
 }
+
+/* =========================================================
+   UNSEEN below-hero polish (2026-12-20)
+   Scope: sections under the hero, product cards, shop
+   toolbar, countdown, footer. Hero/video rules untouched.
+   Near-black #090909, acid lime accent, Bebas display.
+========================================================= */
+
+/* restore near-black (later overrides had flattened to pure #000) */
+.home-products,
+.home-lookbook,
+.home-final,
+.footer,
+.recently-viewed-section { background-color: #090909; }
+.product-media { background-color: #121212; border: 1px solid #1e1e1e; }
+
+/* readable small text on near-black (AA for normal text) */
+.home-story .split-copy > p:not(.eyebrow),
+.drop-countdown > div:first-child > p:last-child,
+.footer-support p:not(.eyebrow),
+.footer-bottom,
+.back-to-top,
+.shop-search input::placeholder { color: #a8a8a1; }
+.footer-brand span { color: #a8a8a1; }
+
+/* touch targets >= 44px below the hero */
+.home-products .text-link,
+.home-lookbook .text-link,
+.recently-viewed-section .text-link {
+  display: inline-flex; align-items: center; min-height: 44px; flex-shrink: 0;
+}
+.product-wishlist-btn { width: 44px; height: 44px; }
+.product-quick-view-btn {
+  min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem;
+}
+.filters button, .chips button { min-height: 44px; }
+.shop-search button { min-width: 44px; min-height: 44px; }
+.shop-sort select, .availability-filter { min-height: 44px; }
+.footer-cols a { display: flex; align-items: center; min-height: 44px; margin-top: 0; }
+.social-links a { min-height: 44px; }
+.newsletter input, .newsletter button { min-height: 48px; }
+.back-to-top { min-height: 44px; display: inline-flex; align-items: center; padding: 0 .25rem; }
+
+/* visible keyboard focus below the hero */
+.home-products .text-link:focus-visible,
+.home-lookbook .text-link:focus-visible,
+.recently-viewed-section .text-link:focus-visible,
+.product-wishlist-btn:focus-visible,
+.product-quick-view-btn:focus-visible,
+.filters button:focus-visible,
+.footer a:focus-visible,
+.footer button:focus-visible,
+.newsletter input:focus-visible,
+.look-tile:focus-visible {
+  outline: 2px solid var(--volt); outline-offset: 3px;
+}
+
+/* product cards: price as the single lime signal, tighter meta */
+.product-meta { align-items: flex-start; }
+.product-meta h3 { line-height: .95; }
+.product-meta p { margin-top: .3rem; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; }
+.product-meta strong { color: var(--volt); letter-spacing: .04em; white-space: nowrap; padding-top: .15rem; }
+.chip { border: 1px solid rgba(214, 255, 58, .35); }
+
+/* lookbook numbers stay legible over any photo */
+.look-number {
+  background: rgba(9, 9, 9, .78); padding: .35rem .55rem;
+  border: 1px solid rgba(214, 255, 58, .3);
+}
+
+/* countdown + final CTA: numbered, filled, no empty stretch */
+.drop-countdown h2 span { color: var(--volt); }
+.home-final { padding: 5rem 5vw; }
+.home-final h2 { margin-bottom: 1rem; }
+.home-final-sub {
+  color: #a8a8a1; letter-spacing: .14em; text-transform: uppercase;
+  font-size: .78rem; margin-bottom: 2rem;
+}
+.home-final .btn { min-width: 240px; min-height: 52px; }
+
+/* footer rhythm */
+.footer-bottom { align-items: center; gap: 1rem; flex-wrap: wrap; }
+.footer-newsletter .muted { color: #a8a8a1; }
+
+@media (max-width: 640px) {
+  .home-products, .home-lookbook { padding: 3.4rem 5vw; }
+  .home-products .section-head h2,
+  .home-lookbook .section-head h2 { font-size: clamp(2.9rem, 13vw, 3.5rem); }
+  .product-grid { gap: 1.1rem .7rem; }
+  .product-meta { flex-direction: column; gap: .1rem; padding-top: .7rem; }
+  .product-meta h3 { font-size: 1.12rem; }
+  .product-meta strong { font-size: .9rem; padding-top: .25rem; }
+  .product-quick-view-btn { bottom: 5.6rem; }
+  .home-story .split-copy { padding: 2.6rem 6vw; }
+  .home-final { padding: 4rem 5vw; }
+  .home-final .btn { width: min(100%, 320px); min-width: 0; }
+  .drop-countdown { margin: 1rem 5vw 2.4rem; }
+  .footer { padding: 2.6rem 5vw 1.5rem; }
+  .newsletter button { padding: 0 1.2rem; flex-shrink: 0; }
+  .footer-bottom { justify-items: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-products *, .home-story *, .home-lookbook *,
+  .home-final *, .drop-countdown *, .footer *,
+  .product-card-shell * { transition: none !important; animation: none !important; }
+}

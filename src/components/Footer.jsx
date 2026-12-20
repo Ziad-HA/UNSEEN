@@ -65,6 +65,7 @@ export default function Footer() {
               <form className="newsletter" onSubmit={onSubmit}>
                 <input
                   type="email"
+                  aria-label="Email address for UNSEEN drop alerts"
                   placeholder="Enter your email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
