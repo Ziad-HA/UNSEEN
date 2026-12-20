@@ -6,15 +6,7 @@ import { useGSAP } from "@gsap/react";
 import useProducts from "../lib/useProducts";
 import { motion, useReducedMotion } from "motion/react";
 import ProductCard from "../components/ProductCard";
-import ScrollFrames from "../components/ScrollFrames";
-import VelocityMarquee from "../components/VelocityMarquee";
 
-const SCROLL_CAPTIONS = [
-  { at: 0.02, kicker: "UNSEEN / In rotation", text: "Own the night." },
-  { at: 0.36, kicker: "After hours", text: "Every angle." },
-  { at: 0.68, kicker: "Heavy fabric", text: "Small runs." },
-  { at: 0.92, kicker: "Drop 26", text: "No reruns." },
-];
 import OrbitGallery from "../components/OrbitGallery";
 import TiltLink, { Glare } from "../components/TiltLink";
 import { lookbook } from "../data/products";
@@ -149,10 +141,6 @@ export default function Home() {
           ))}
         </div>
       </motion.section>
-
-      <ScrollFrames base="hero-frames" cols={6} count={60} captions={SCROLL_CAPTIONS} />
-
-      <VelocityMarquee />
 
       <motion.section className="split split-bg home-story" {...reveal}>
         <div className="split-media">
