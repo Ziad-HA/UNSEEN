@@ -6106,3 +6106,26 @@ body.nobi-site-reveal .home-hero-copy > h1 { animation: nobi-headline-glow 3.6s 
   .home-final *, .drop-countdown *, .footer *,
   .product-card-shell * { transition: none !important; animation: none !important; }
 }
+
+/* 3D scroll-frame section (GSAP scrub) */
+.scroll-frames{position:relative;height:340vh;background:#050505;color:#f4f4f4}
+.scroll-frames-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.scroll-frames-canvas{position:absolute;inset:0;width:100%;height:100%}
+.scroll-frames-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 40%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 30%,transparent 62%,rgba(0,0,0,.8));pointer-events:none}
+.scroll-frames-caption{position:absolute;left:6vw;bottom:15svh;z-index:4;opacity:0;pointer-events:none;max-width:84vw}
+.scroll-frames-caption small{display:block;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#d6ff3a;margin-bottom:10px}
+.scroll-frames-caption strong{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,8.5vw,120px);line-height:.9;text-transform:uppercase;text-shadow:0 4px 40px rgba(0,0,0,.7)}
+.scroll-frames-progress{position:absolute;left:6vw;right:6vw;bottom:7svh;height:2px;background:rgba(255,255,255,.16);z-index:4}
+.scroll-frames-progress span{display:block;height:100%;background:#d6ff3a;transform:scaleX(0);transform-origin:left}
+@media (max-width:768px){.scroll-frames{height:240vh}.scroll-frames-caption{bottom:17svh}.scroll-frames-caption strong{font-size:clamp(42px,14vw,68px)}}
+@media (prefers-reduced-motion:reduce){.scroll-frames{height:100svh}}
+
+/* Scroll Based Velocity marquee (below hero, lime signal) */
+.velocity-marquee{background:#090909;padding:2.6rem 0 2.2rem;overflow:hidden;border-block:1px solid #1e1e1e}
+.velocity-row{overflow:hidden;white-space:nowrap}
+.velocity-track{display:inline-flex;will-change:transform}
+.velocity-item{display:inline-flex;align-items:center;gap:1.6rem;padding-right:1.6rem;font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6.5vw,84px);line-height:1.02;letter-spacing:.01em;color:#f4f4f0;text-transform:uppercase}
+.velocity-item i{font-style:normal;font-size:.42em;color:#d6ff3a}
+.velocity-track.is-outline .velocity-item{color:transparent;-webkit-text-stroke:1.5px rgba(244,244,240,.55)}
+@media (max-width:768px){.velocity-marquee{padding:1.8rem 0 1.5rem}.velocity-item{font-size:clamp(36px,11vw,52px);gap:1rem;padding-right:1rem}}
+@media (prefers-reduced-motion:reduce){.velocity-track{transform:none!important}}
