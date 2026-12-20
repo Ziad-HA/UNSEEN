@@ -67,7 +67,7 @@ export default function Home() {
         {useStaticHero ? (
           <img
             src={`${import.meta.env.BASE_URL}images/TRAP.jpg`}
-            alt="Unseen campaign"
+            alt="UNSEEN campaign"
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -79,7 +79,10 @@ export default function Home() {
             poster={`${import.meta.env.BASE_URL}images/TRAP.jpg`}
             autoPlay
             muted
-            loop
+            onEnded={(event) => {
+              event.currentTarget.currentTime = 2;
+              event.currentTarget.play().catch(() => {});
+            }}
             playsInline
             preload="none"
             aria-hidden="true"
@@ -125,7 +128,7 @@ export default function Home() {
         <div className="split-media">
           <img
             src={`${import.meta.env.BASE_URL}images/download.jpg`}
-            alt="Unseen editorial campaign"
+            alt="UNSEEN editorial campaign"
             loading="lazy"
             decoding="async"
           />
@@ -139,11 +142,11 @@ export default function Home() {
             NOT A TREND CYCLE<span>.</span>
           </h2>
           <p>
-            Unseen cuts streetwear for people who actually wear it — late trains,
+            UNSEEN cuts streetwear for people who actually wear it — late trains,
             wet pavement, rooms that don’t close until four. Every piece is a
             small run. When it’s gone, it’s gone.
           </p>
-          <Link to="/about" className="btn btn-primary">Discover Unseen</Link>
+          <Link to="/about" className="btn btn-primary">Discover UNSEEN</Link>
         </div>
       </motion.section>
 
@@ -168,7 +171,7 @@ export default function Home() {
             hoverScale={1.05}
             aria-label={`Season ${shot.city} lookbook`}
           >
-            <img src={shot.image} alt="" loading="lazy" decoding="async" />
+            <img src={shot.image} alt={`UNSEEN ${shot.city} lookbook`} loading="lazy" decoding="async" />
             <Glare />
             <span className="look-number" aria-hidden="true">0{index + 1}</span>
             <span className="look-city">{shot.city}</span>
