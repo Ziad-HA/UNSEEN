@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://z-unseen.vercel.app/sitemap.xml
